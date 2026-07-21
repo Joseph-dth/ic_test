@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC Design Contest 題庫總覽與 Google 硬體面試題拆解</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111827; --card:#1e293b; --card2:#182233;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#818cf8;
+    --good:#34d399; --warn:#fbbf24; --bad:#f87171; --border:#2d3b52;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px 80px;}
+  header.hero{
+    padding:56px 24px 40px; background:linear-gradient(160deg,#111827 0%,#0b1220 60%,#0f172a 100%);
+    border-bottom:1px solid var(--border);
+  }
+  header.hero .wrap{padding:0;}
+  h1{font-size:28px; margin:0 0 10px; color:#fff;}
+  .subtitle{color:var(--muted); font-size:15px; max-width:820px;}
+  nav.toc{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:26px;
+  }
+  nav.toc a{
+    font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--border);
+    padding:6px 12px; border-radius:20px; background:#0b1220;
+  }
+  nav.toc a:hover{border-color:var(--accent); background:#132033;}
+  section{padding:48px 0; border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-size:22px; color:#fff; margin:0 0 6px; display:flex; align-items:center; gap:10px;}
+  h2 .num{color:var(--accent); font-variant-numeric:tabular-nums;}
+  .section-desc{color:var(--muted); font-size:14.5px; margin:0 0 26px; max-width:900px;}
+  h3{font-size:17px; color:#f1f5f9; margin:34px 0 10px;}
+  h4{font-size:15px; color:var(--accent); margin:0 0 4px;}
+  p{font-size:14.5px;}
+  .callout{
+    background:#132033; border:1px solid var(--border); border-left:4px solid var(--accent);
+    border-radius:6px; padding:16px 18px; font-size:14px; color:#cbd5e1; margin:16px 0;
+  }
+  .callout.warn{border-left-color:var(--warn);}
+  .callout b{color:#fff;}
+  code, .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.92em; color:#a5b4fc; background:#0b1220; padding:1px 6px; border-radius:4px;}
+  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:20px 0 30px;}
+  .stat{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px;}
+  .stat .n{font-size:26px; font-weight:700; color:var(--accent);}
+  .stat .l{font-size:12.5px; color:var(--muted); margin-top:4px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0 8px; font-size:13.3px;}
+  caption{text-align:left; color:var(--muted); font-size:12.5px; margin-bottom:6px;}
+  th, td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#0b1220; color:#cbd5e1; font-weight:600; white-space:nowrap;}
+  tr:nth-child(even) td{background:#151f30;}
+  .badge{display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:12px; white-space:nowrap;}
+  .badge.rtl{background:#0b3b52; color:#7dd3fc;}
+  .badge.backend{background:#4a2a0f; color:#fbbf24;}
+  .badge.mixed{background:#3b2a52; color:#c4b5fd;}
+  .badge.grad{background:#1e3a2f; color:#6ee7b7;}
+  .badge.undergrad{background:#3a2a1e; color:#fdba74;}
+  .divider{height:1px; background:var(--border); margin:36px 0;}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:860px){.two-col{grid-template-columns:1fr;}}
+  .chunk-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin:16px 0;
+    position:relative;
+  }
+  .chunk-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px;}
+  .chunk-head .title{font-size:16px; font-weight:700; color:#fff;}
+  .pill{font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:20px;}
+  .pill.time{background:#0b3b52; color:#7dd3fc;}
+  .pill.level-junior{background:#1e3a2f; color:#6ee7b7;}
+  .pill.level-mid{background:#3a3a1e; color:#fde68a;}
+  .pill.level-senior{background:#4a1e2a; color:#fda4af;}
+  .pill.type-coding{background:#2a1e52; color:#c4b5fd;}
+  .pill.type-discuss{background:#1e2f52; color:#93c5fd;}
+  .pill.type-mix{background:#1e3a52; color:#67e8f9;}
+  .chunk-card .lbl{color:var(--accent); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.03em; margin-top:14px;}
+  .chunk-card p{margin:6px 0 0;}
+  .ref{font-size:12px; color:var(--muted); margin-top:14px; border-top:1px dashed var(--border); padding-top:10px;}
+  .problem-summary{
+    background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:18px 0 26px;
+  }
+  .kv{display:grid; grid-template-columns:110px 1fr; gap:6px 14px; font-size:13.5px; margin-top:10px;}
+  .kv div:nth-child(odd){color:var(--muted);}
+  a{color:var(--accent);}
+  footer{padding:40px 0; text-align:center; color:var(--muted); font-size:12.5px;}
+  .anchor-offset{scroll-margin-top:20px;}
+  ul{font-size:14.5px;}
+  .src-tag{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>IC Design Contest 題庫總覽與 Google 硬體面試題拆解</h1>
+    <p class="subtitle">
+      資料來源：使用者提供的兩個 Google Drive 匯出壓縮檔（研究所組／大學組），內容為「全國大學校院積體電路設計競賽」
+      （IC Design Contest，主辦單位為 TSRI 台灣半導體研究中心）歷屆初賽 / 決賽考題 PDF。本文件整理兩個資料夾的題型、難度、規模總覽，
+      並針對「去年」（2025 年）的考題，拆解成適合 Google 硬體工程師面試（40 分鐘～1 小時）使用的獨立小題。
+    </p>
+    <nav class="toc">
+      <a href="#source">① 資料來源與重要發現</a>
+      <a href="#overview">② 兩資料夾總覽</a>
+      <a href="#grad-table">研究所組題目列表</a>
+      <a href="#undergrad-table">大學組題目列表</a>
+      <a href="#lastyear">③ 去年（2025）考題總覽</a>
+      <a href="#interview">④ 面試題拆解</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="source" class="anchor-offset">
+  <h2><span class="num">①</span> 資料來源與重要發現</h2>
+  <p class="section-desc">兩個 zip 檔分別解壓後，共取得 34 份歷屆考題 PDF（含巢狀 zip / gz 內另包的 PDF）。整理過程中發現一個會影響「去年題目」判斷的關鍵事實，先說明如下。</p>
+
+  <div class="callout warn">
+    <b>⚠️ 民國年 ≠ 西元年 + 1911，實際是 + 1912</b><br>
+    競賽檔名以民國學年度命名（例如「113年初賽」），但比賽實際舉辦時間是在該學年度的隔年春天。直接讀取 PDF 內文標頭可確認：
+    「113年初賽 / 113年決賽」檔案內頁標題皆為 <code>2025 University/College IC Design Contest</code>；「114年」對應到
+    <code>2026 IC Design Contest</code>。因此正確對照為 <b>民國年 + 1912 = 西元年</b>（106→2018, 107→2019 … 113→2025, 114→2026）。
+    以今天日期 2026-07-21 來看，<b>「去年」= 西元 2025 年 = 檔名「113年」</b>，而不是字面上看起來更接近的「114年」——114年其實是「今年」已經考完的題目（比賽通常 3–5 月舉行）。
+    本文件第③④節已依正確對照使用 113 年（2025）的題目。
+  </div>
+
+  <div class="callout">
+    <b>參考資料庫：</b> 使用者提供的 <a href="https://github.com/pocper/IC_Contest" target="_blank">github.com/pocper/IC_Contest</a>
+    是同一競賽（研究所組 / Cell-Based Group-B）的個人實作紀錄，含完整 RTL→Synthesis→APR→Post-layout 流程與成績儀表板，
+    目前收錄 2018 RFILE、2019 IOTDF、2021 Geofence、<b>2025 Convex Hull（即本文件的「去年初賽」）</b>、2026 Optical Refraction（今年初賽）。
+    可作為難度校準與 RTL 解法的參考，但只涵蓋部分年份（不含 2025 決賽 TDRC、大學組任何題目）。
+  </div>
+
+  <div class="callout">
+    <b>次要發現：</b> 大學組 zip 內另有兩個 <code>.lnk</code>（Windows 捷徑）檔案，指向「91–96年」「99–105年」（約 2003–2017）的更早期歷屆考題資料夾，
+    但捷徑本身無法離線讀取內容，故本文件範圍為 106–114 年（2018–2026）。此外，研究所組整體缺少「111 年」（2023）的考題檔案（初賽、決賽皆無），
+    大學組則 106–114 年完整無缺。
+  </div>
+</section>
+
+<section id="overview" class="anchor-offset">
+  <h2><span class="num">②</span> 兩資料夾總覽：類型、難度、規模</h2>
+  <p class="section-desc">
+    兩個資料夾對應同一場競賽的兩個組別：<span class="badge grad">研究所組 Graduate</span>（Cell-Based Group-B）與
+    <span class="badge undergrad">大學組 Undergraduate</span>（Cell-Based Group-E）。每年皆分「初賽」與「決賽」兩輪。
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="n">16</div><div class="l">研究所組題目總數（2018–2026，缺 2023）</div></div>
+    <div class="stat"><div class="n">18</div><div class="l">大學組題目總數（2018–2026，完整無缺）</div></div>
+    <div class="stat"><div class="n">7 / 7</div><div class="l">研究所組決賽要求完整 APR+DRC/LVS（100%）</div></div>
+    <div class="stat"><div class="n">2 / 8</div><div class="l">大學組決賽要求完整 APR（僅 2020、2021）</div></div>
+  </div>
+
+  <h3 id="grad-table">研究所組（Graduate）題目列表　<span class="badge grad">2018–2025</span></h3>
+  <table>
+    <caption>年份已依「民國年+1912」校正為西元年；111 年（2023）無資料。</caption>
+    <thead><tr><th>年</th><th>輪次</th><th>題目</th><th>類型</th><th>難度重點</th><th>規模</th></tr></thead>
+    <tbody>
+      <tr><td>2018</td><td>初賽</td><td>Huffman Coding</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>迭代建構 Huffman tree，5 級評分（A–E）</td><td>100 個 8-bit pixel，6 個符號，8-bit 欄位</td></tr>
+      <tr><td>2018</td><td>決賽</td><td>RF Indoor Localization Engine (RFILE)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>三邊定位算法，2 個串接開根號單元，Score=Power×Time</td><td>3 個 RSSI 錨點，20-bit RSSI，16-bit LUT</td></tr>
+      <tr><td>2019</td><td>初賽</td><td>Image Convolutional Circuit (CONV)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>3 級 CNN pipeline（conv+ReLU→maxpool→flatten），7 級評分</td><td>64×64 影像，兩個 3×3 kernel，20-bit 資料</td></tr>
+      <tr><td>2019</td><td>決賽</td><td>IoT Data Filtering (IOTDF)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>7 種可切換統計函式，Score=ΣPower×Time</td><td>96 筆記錄，8×128-bit round，128-bit 輸出</td></tr>
+      <tr><td>2020</td><td>初賽</td><td>String Matching Engine (SME)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>最短最簡單的一題，簡易正規表達式匹配</td><td>字串≤32 字元，pattern≤8 字元</td></tr>
+      <tr><td>2020</td><td>決賽</td><td>Seam Carving Engine (SCE)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>DP 能量累加＋反向回溯，需搭配 SRAM macro</td><td>188×128 影像，8-bit pixel</td></tr>
+      <tr><td>2021</td><td>初賽</td><td>Geofence</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>多邊形排序＋內外判定（含開根號），面積 A 級門檻 &lt;110,000 µm²</td><td>6 個接收點，10-bit 座標</td></tr>
+      <tr><td>2021</td><td>決賽</td><td>Time Delay Estimation (TDE)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>150 點延遲搜尋×100 波形，硬性面積上限，Score=Area×Time</td><td>150 samples/波，100 波形</td></tr>
+      <tr><td>2022</td><td>初賽</td><td>Job Assignment Machine (JAM)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>暴力排列搜尋（8!=40320），雙重門檻（cycle＆area）</td><td>n=8 指派，8×8 成本矩陣</td></tr>
+      <tr><td>2022</td><td>決賽</td><td>ECG Detection Engine (EDE)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>4 級 DSP pipeline（移動平均→去直流→15-tap FIR→QRS 偵測）</td><td>10-bit 輸入，120 samples×20 心跳</td></tr>
+      <tr><td colspan="6" style="text-align:center;color:var(--muted);background:#0b1220;">— 2023（111 年）：無研究所組考題資料 —</td></tr>
+      <tr><td>2024</td><td>初賽</td><td>Bicubic Resize Engine</td><td><span class="badge mixed">合成+功耗評分</span></td>
+        <td>16 點 2D 三次插值，數學複雜度最高的初賽題之一</td><td>100×100 影像，16384×8 SRAM</td></tr>
+      <tr><td>2024</td><td>決賽</td><td>Huge Matrix Calculations (HMC)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>雙時脈 CDC 設計＋SDC delay 預算為明確考核項目，Score 含 Time²</td><td>128×128 矩陣乘法，16×sram_1024x16</td></tr>
+      <tr style="outline:2px solid var(--accent);"><td><b>2025</b></td><td>初賽</td><td><b>Convex Hull</b>（去年）</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>動態維護凸包，切點/凹點判斷，最多 12 邊、每點最多 6 個丟棄點</td><td>座標範圍 0–1023，50 點/樣本</td></tr>
+      <tr style="outline:2px solid var(--accent);"><td><b>2025</b></td><td>決賽</td><td><b>Tensor Data Rubik's Cube</b>（去年）</td><td><span class="badge backend">完整 APR</span></td>
+        <td>雙時脈＋3 種張量重排操作＋16 顆 SRAM，全樣本題中複雜度最高</td><td>4×32×32 張量，128-bit ROM bus</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="undergrad-table">大學組（Undergraduate）題目列表　<span class="badge undergrad">2018–2025</span></h3>
+  <table>
+    <thead><tr><th>年</th><th>輪次</th><th>題目</th><th>類型</th><th>難度重點</th><th>規模</th></tr></thead>
+    <tbody>
+      <tr><td>2018</td><td>初賽</td><td>Image Display Control (LCD_CTRL)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>11 種影像變換指令（shift/rotate/mirror…），邊界處理規則</td><td>8×8 影像，8-bit pixel</td></tr>
+      <tr><td>2018</td><td>決賽</td><td>Two Protocol Arbiter (TPA)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>雙協定（I2C-like＋parallel）仲裁，同/次 cycle 寫入衝突規則</td><td>256×16 暫存器陣列</td></tr>
+      <tr><td>2019</td><td>初賽</td><td>CNN Layer0/1</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>zero-pad→3×3 conv→ReLU→2×2 maxpool，定點數運算</td><td>64×64 輸入影像</td></tr>
+      <tr><td>2019</td><td>決賽</td><td>Real-Time GPS Distance Calculator</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>Haversine 公式＋查表插值，最深至 64-bit 定點精度，禁用 DesignWare</td><td>24-bit 經緯度，96/128-bit 查表項</td></tr>
+      <tr><td>2020</td><td>初賽</td><td>String Matching Engine</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>含萬用字元/錨點語意的子字串搜尋</td><td>字串≤32，pattern≤8</td></tr>
+      <tr><td>2020</td><td>決賽</td><td>Job Assignment Machine（匈牙利演算法）</td><td><span class="badge backend">完整 APR</span></td>
+        <td>大學組首次要求完整 physical layout，含 DRC/LVS/功耗</td><td>10×10 成本矩陣</td></tr>
+      <tr><td>2021</td><td>初賽</td><td>Geofence</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>固定凸六邊形點內外判定，面積優化門檻&lt;22,000 µm²</td><td>6 個固定接收點</td></tr>
+      <tr><td>2021</td><td>決賽</td><td>Image Similarity Search Engine (ISSE)</td><td><span class="badge backend">完整 APR</span></td>
+        <td>二值影像連通元件擷取＋形狀相似度比對，同樣要求 APR/DRC/LVS</td><td>32×32 二值影像</td></tr>
+      <tr><td>2022</td><td>初賽</td><td>Job Assignment Machine（暴力排列版）</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>8!=40320 組合窮舉，緊繃的 cycle 與 area 門檻</td><td>8×8 成本 ROM</td></tr>
+      <tr><td>2022</td><td>決賽</td><td>Burrows-Wheeler Transform Engine (BWTE)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>基因體風格：BWT＋suffix array＋LF-mapping＋子字串查詢</td><td>8-bit ASCII，字串長度≤16</td></tr>
+      <tr><td>2023</td><td>初賽</td><td>Laser Treatment</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>雙圓覆蓋最大化的迭代啟發式演算法</td><td>16×16 網格，40 個固定目標點</td></tr>
+      <tr><td>2023</td><td>決賽</td><td>2D Bilinear Resize Engine</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>可變子區域雙線性插值放大，禁用 DesignWare</td><td>最大 11×11 來源區域</td></tr>
+      <tr><td>2024</td><td>初賽</td><td>Bicubic Resize Engine</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>比 2023 決賽更複雜的三次插值，完全可變幾何參數</td><td>100×100 來源影像</td></tr>
+      <tr><td>2024</td><td>決賽</td><td>Softmax Activation Function Engine (SAFE)</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>Taylor 級數近似 exponential，禁用 DesignWare 與 compile_ultra</td><td>5 元素向量，8-bit 輸入</td></tr>
+      <tr style="outline:2px solid var(--accent);"><td><b>2025</b></td><td>初賽</td><td><b>Convex Hull</b>（去年，與研究所組同題）</td><td><span class="badge rtl">RTL+合成</span></td>
+        <td>與研究所組幾乎相同，僅 I/O 打包方式不同</td><td>50 點/樣本，10-bit 座標</td></tr>
+      <tr style="outline:2px solid var(--accent);"><td><b>2025</b></td><td>決賽</td><td><b>Hamming Code and Pooling</b>（去年）</td><td><span class="badge mixed">合成+STA收斂</span></td>
+        <td>(12,8) Hamming 除錯碼解碼／編碼＋9×9→3×3 average pooling，需 STA slack≥0</td><td>81 筆 8-bit 資料，12-bit Hamming code</td></tr>
+    </tbody>
+  </table>
+
+  <h3>兩組比較與趨勢</h3>
+  <div class="two-col">
+    <div class="problem-summary">
+      <h4>研究所組（Graduate）</h4>
+      <p>初賽維持「RTL + Design Compiler 合成」等級；<b>決賽 7 年全數要求完整 cell-based backend flow</b>
+      （synthesis→APR→DRC/LVS→PrimeTime-PX 功耗簽核），是兩組別中唯一每年都如此的組別。
+      主題從早期典型數位設計（Huffman、字串匹配）演進為愈趨演算法密集、貼近訊號處理／類 ML 的題目
+      （CNN 卷積、ECG DSP、seam-carving DP、cross-correlation、bicubic 插值、張量重排）。
+      2024（HMC）與 2025（TDRC）決賽更明確把「雙時脈 CDC 設計」與「SDC input/output delay 預算」
+      列為「實作能力檢定項目」，難度較早年單一時脈設計顯著提升。</p>
+    </div>
+    <div class="problem-summary">
+      <h4>大學組（Undergraduate）</h4>
+      <p>8 年中只有 <b>2020、2021 決賽兩年</b>要求完整 APR，其餘 14/16 輪皆為「RTL+合成」層級即可，
+      backend 嚴謹度明顯低於研究所組。規模也普遍較小（單張≤100×100 影像、矩陣≤10×10、8–24-bit datapath）。
+      主題同樣有從基礎影像/陣列處理（shift、卷積、字串匹配）走向較高演算法密度題目
+      （匈牙利演算法、BWT+suffix array、增量式凸包、Hamming code、Taylor 級數 softmax）的趨勢，
+      並開始出現「禁用 DesignWare / compile_ultra」等防抄捷徑條款。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>整體結論：</b> 研究所組＝「規模更大、幾乎必考完整 backend／timing closure」；大學組＝「規模較小、以 RTL 演算法設計為主，
+    近兩年決賽的 backend 要求才又略微加重（如 2025 決賽 POOL 引入 STA slack≥0 要求）」。這也是下一節挑選面試題時的分工依據：
+    研究所組題目更適合拿來出「backend／CDC／timing」概念題，大學組題目更適合直接拿來出「演算法轉 RTL」的手寫 coding 題。
+  </div>
+</section>
+
+<section id="lastyear" class="anchor-offset">
+  <h2><span class="num">③</span> 去年（2025）考題總覽</h2>
+  <p class="section-desc">2025 年（檔名「113 年」）共有 3 道不同的題目：初賽 Convex Hull 為研究所組與大學組共用（僅 I/O 介面微調），
+  決賽則兩組各自獨立出題。以下為完整解題後的重點摘要，供第④節拆解面試題時對照。</p>
+
+  <div class="problem-summary">
+    <div class="src-tag"><span class="badge grad">研究所組</span><span class="badge undergrad">大學組</span> · 初賽</div>
+    <h4>Convex Hull（凸包維護，CONVEX）</h4>
+    <p>平面上依序輸入最多 50 個點（座標範圍 0–1023），每輸入一個新點，電路要即時更新「涵蓋所有已輸入點的最小凸多邊形」，
+    並把因此被排除在外的舊頂點座標吐出來。核心演算法：找出新點與現有凸包的「切點」「內凹點」，用 cross product 正負號判斷，
+    移除內凹點並用新點取代。凸包最多 12 邊，單次插入最多丟棄 6 個點。</p>
+    <div class="kv">
+      <div>電路類型</div><div>RTL + Design Compiler 合成（不需 APR）</div>
+      <div>時脈</div><div>固定 8 ns，不可調整</div>
+      <div>評分</div><div>Score = 三組 pattern 總 cycle 數 × 合成面積（越小越好）</div>
+      <div>組別差異</div><div>研究所組把 X/Y 打包成一條 <code>DROP_XY[9:0]</code> bus 分兩 cycle 送出；大學組是獨立的 <code>DROP_X</code>/<code>DROP_Y</code> 各 10-bit</div>
+      <div>參考解法</div><div>pocper/IC_Contest 的 <code>2025_CONVEX</code>（研究所組版本，含完整 RTL 至 gate-level 驗證數據：8 ns cycle time、45,129 µm²）</div>
+    </div>
+  </div>
+
+  <div class="problem-summary">
+    <div class="src-tag"><span class="badge grad">研究所組</span> · 決賽</div>
+    <h4>Tensor Data Rubik's Cube（張量資料轉換魔方，TDRC）</h4>
+    <p>ROM 內存有一個 3D Tensor（4 個 32×32 矩陣 A/B/C/D），電路要依 <code>sel</code> 訊號執行三種「魔方操作」之一：
+    Reorder（重排矩陣順序為 D,A,B,C）、Stride32（每跨 32 步取樣，產生 32 條子序列）、Split（切成 4 塊 16×64 子區塊），
+    再把結果依序寫入 16 顆內建 <code>sram256x8</code>，完成後拉高 <code>done</code>。使用雙時脈架構
+    （<code>clk1</code> 餵 ROM 讀取、<code>clk2</code> 跑內部運算，可自訂整數倍關係甚至同步），且明確要求正確設定
+    SDC 的 input/output delay 才能讓 ROM 的 setup/hold timing 通過。全部樣本題中複雜度最高。</p>
+    <div class="kv">
+      <div>電路類型</div><div>完整 cell-based backend（Synthesis + APR + DRC/LVS + Post-layout Sim）</div>
+      <div>時脈</div><div>雙時脈（clk1/clk2 自訂），模擬總時間須 &lt; 11000 ns 才能挑戰 A 級</div>
+      <div>評分</div><div>等級 A：Score = (Area − 407296) × Time；SRAM 面積（407296 µm²）計分時會被扣除</div>
+      <div>特別考點</div><div>官方原文明講「SDC input/output delay 的設定，為本次競賽實作能力檢定項目之一」</div>
+    </div>
+  </div>
+
+  <div class="problem-summary">
+    <div class="src-tag"><span class="badge undergrad">大學組</span> · 決賽</div>
+    <h4>Hamming Code and Pooling（POOL）</h4>
+    <p>81 筆（9×9 矩陣）資料以 12-bit Hamming code 序列傳入（每筆花 12 cycle，LSB 先送），電路需先驗證並更正最多 1-bit 錯誤、
+    還原成 8-bit 原始資料，接著做 3×3 average pooling（9 個值取平均、無條件捨去小數），最後把 9 筆池化結果重新編碼成
+    12-bit Hamming code 依序輸出。時脈固定 6 ns，且要求 STA 分析 slack ≥ 0 才能拿 A 級。</p>
+    <div class="kv">
+      <div>電路類型</div><div>RTL + 合成 + STA timing closure（不需 APR）</div>
+      <div>時脈</div><div>固定 6 ns (166.67 MHz)，不可調整</div>
+      <div>評分</div><div>Score = 五組 pattern 總模擬 cycle 數 × 合成面積；A 級另要求 STA slack ≥ 0</div>
+      <div>結構特色</div><div>天然可拆成「Hamming 解碼／編碼」與「Pooling 累加」兩個獨立子模組，最適合直接改編成面試題</div>
+    </div>
+  </div>
+</section>
+
+<section id="interview" class="anchor-offset">
+  <h2><span class="num">④</span> 面試題拆解：40 分鐘～1 小時版本</h2>
+  <p class="section-desc">
+    原題目是 12 小時整日競賽（08:30–20:30），規格書長達 12–20 頁，直接拿來面試不可行。以下把上述 3 道去年考題各自拆成
+    3–4 個獨立小題，每題聚焦一個核心能力、把規模縮小到可在 40 分鐘–1 小時內講解＋coding／討論完。
+    <b>建議用法：</b>新人面試可挑 1 題 Coding 型（如 A1、C1）；資深面試可加入 Discussion 型（如 B2、B4、C4）測試系統思考與 timing 敏感度；
+    同一場面試通常只需 1–2 個 chunk。
+  </p>
+
+  <div class="divider"></div>
+  <h3>來源 A：Convex Hull（去年初賽，兩組共用）</h3>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">A1 · 序列輸入交握協定 FSM</span>
+      <span class="pill time">30–40 分鐘</span>
+      <span class="pill level-junior">Junior / 新鮮人</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>設計一個 FSM：重置後拉高 <code>READ_PT</code> 要求 Host 送新點；Host 收到要求後接下來 4 個 cycle 依序送出 Xh、Xl、Yh、Yl
+    （各 5-bit）；<code>READ_PT</code> 拉高後的 3 個 cycle 內，即使再次拉高也只會得到同一組資料（Host 端暫停回應新請求）。</p>
+    <div class="lbl">要求 candidate 做的事</div>
+    <p>畫出狀態圖，寫出對應 RTL（<code>always</code> block 或狀態機皆可），並解釋如何處理「請求被忽略」這個 edge case。</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>基本 FSM 設計能力、對 timing diagram 的判讀、handshake 協定中「忽略中間狀態請求」這類常見但容易寫錯的邊界條件。</p>
+    <div class="ref">原題出處：2.3.2 節「資料輸入」、圖四</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">A2 · 切點／內凹點分類（凸包核心演算法轉硬體）</span>
+      <span class="pill time">45–60 分鐘</span>
+      <span class="pill level-mid">Mid / Senior</span>
+      <span class="pill type-mix">Coding + 白板</span>
+    </div>
+    <div class="lbl">情境（面試版縮小規模）</div>
+    <p>把原題的「最多 12 邊凸包」簡化成固定 4 個頂點的凸四邊形。給定新點座標，用 cross product 的正負號判斷每個既有頂點是
+    「切點」「內凹點」還是「不受影響」；內凹點要被移除並由新點取代。</p>
+    <div class="lbl">要求 candidate 做的事</div>
+    <p>先用白板／虛擬碼推導判斷邏輯（不必記完整公式，可以現場推），再轉成組合邏輯或 2–3 級 pipeline 的 RTL 草稿。
+    可延伸問：如果乘法/減法單元要在 4 個頂點間重複使用，你會怎麼安排 resource sharing？</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>把幾何演算法轉換成數位邏輯的能力、有號數比較與符號位處理、以及資源共享 vs. 平行展開的取捨判斷。</p>
+    <div class="ref">原題出處：2.3.4 節「凸多邊形計算」、圖六／圖七　·　可對照 pocper/IC_Contest 的 <code>2025_CONVEX/01_RTL</code> 實際解法</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">A3 · 不定長度丟棄點序列化輸出</span>
+      <span class="pill time">30–40 分鐘</span>
+      <span class="pill level-mid">Mid</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>已知一次新點插入最多會產生 6 個待丟棄點，存放在一個小暫存器陣列中。設計輸出邏輯：每兩個 cycle 一組（先 X 後 Y）
+    依序透過 <code>DROP_XY</code>／<code>DROP_V</code> 吐出；不同「新點」造成的丟棄點必須維持輸入順序，但同一新點內部的
+    丟棄點彼此順序不限、且輸出不受限於輸入節奏（可以晚於後續輸入才輸出）。</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>小型 FIFO／shift-register 的設計、valid 訊號時序正確性、以及「新資料持續進來」與「舊資料還沒吐完」同時發生時的仲裁邏輯。</p>
+    <div class="ref">原題出處：2.3.3 節「結果輸出」、圖五</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">A4 · 介面設計取捨（暖身／behavioral-technical 混合題）</span>
+      <span class="pill time">15–20 分鐘</span>
+      <span class="pill level-junior">任何 Level</span>
+      <span class="pill type-discuss">Discussion</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>研究所組把 X/Y 打包成一條 10-bit <code>DROP_XY</code> bus、分兩個 cycle 送出；大學組是各自獨立的 <code>DROP_X</code>/<code>DROP_Y</code>
+    兩條 10-bit bus。請 candidate 討論兩種介面對 pin 數、synthesis 面積、下游解碼邏輯複雜度的影響，什麼情境下你會選哪一種？</p>
+    <div class="ref">原題出處：兩份 2025 初賽 PDF 的 2.1／2.2 節逐字比對</div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>來源 B：Tensor Data Rubik's Cube（去年決賽，研究所組）</h3>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">B1 · Reorder 模式的位址產生器</span>
+      <span class="pill time">30–45 分鐘</span>
+      <span class="pill level-junior">Junior / Mid</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境（只取三種模式中最簡單的一種）</div>
+    <p>只做 Reorder 操作：把 4 塊 32×32 矩陣 A/B/C/D 的儲存順序換成 D,A,B,C。ROM 一次讀 128-bit（=16 個 8-bit 元素），
+    要求設計 <code>rom_addr</code> counter，以及對應到目標 SRAM bank／位址的映射邏輯。</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>counter/FSM 設計、位址重映射（index remapping）、多顆記憶體的 bank interface 設計。</p>
+    <div class="ref">原題出處：2.3.2.1 節＋圖五（操作定義）、2.3.3.1 節＋圖八（儲存方式）</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">B2 · 雙時脈 CDC 同步設計（經典 Google 硬體面試題型）</span>
+      <span class="pill time">45–60 分鐘</span>
+      <span class="pill level-senior">Senior</span>
+      <span class="pill type-mix">白板 + Discussion（可延伸 Coding）</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>原題 <code>clk1</code> 餵 ROM 讀取、<code>clk2</code> 跑內部 pipeline，題目允許兩者是任意整數倍關係、甚至完全非同步。</p>
+    <div class="lbl">建議提問順序</div>
+    <p>
+      (1) 如果 <code>clk1</code>、<code>clk2</code> 是完全非同步（無固定倍數關係），你會怎麼設計跨時脈傳資料的機制？<br>
+      (2) 請手寫一個 2-stage synchronizer，處理單一 bit 的 control/status 訊號跨域。<br>
+      (3) 如果要傳遞多 bit 資料（例如整個 128-bit <code>rom_data</code>），為什麼 2-flop synchronizer 不夠用？你會用什麼結構
+      （例如 gray-code pointer 的 async FIFO）？請說明為什麼要用 gray code 而不是 binary counter。
+    </p>
+    <div class="lbl">這題在測什麼</div>
+    <p>CDC 基本功、metastability 的理解深度、gray code / async FIFO 設計原理——這是新人與資深工程師最容易被拉開差距的題型之一。</p>
+    <div class="ref">原題出處：2.2 節 <code>clk1</code>/<code>clk2</code> 訊號定義與註解</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">B3 · Stride-N 位址切片練習（縮小版）</span>
+      <span class="pill time">30–45 分鐘</span>
+      <span class="pill level-mid">Mid</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境（原題 stride32 → 面試版縮小成 stride4）</div>
+    <p>給一個 16 元素的一維陣列，依 stride4 方式拆成 4 條子序列（每條 4 個元素，索引為 <code>i, i+4, i+8, i+12</code>），
+    依序寫入到一顆記憶體的連續位址。要求 candidate 寫出位址生成的 RTL 或至少虛擬碼／公式。</p>
+    <div class="lbl">延伸討論</div>
+    <p>如果 stride 數是執行期輸入的參數（非固定常數），電路架構要怎麼改？除法/取模運算在硬體上通常怎麼避免直接實作？</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>modulo / 除法在硬體上的替代寫法（bit slicing、shift 代替除法）、以及參數化設計的思維。</p>
+    <div class="ref">原題出處：2.3.2.2 節＋圖六（操作定義）、2.3.3.2 節＋圖九（儲存方式）</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">B4 · SDC Timing Budget 概念討論</span>
+      <span class="pill time">20–35 分鐘</span>
+      <span class="pill level-senior">Senior / STA 導向</span>
+      <span class="pill type-discuss">Discussion only</span>
+    </div>
+    <div class="lbl">情境（直接引用原題文字作為提問素材）</div>
+    <p>原題明講：「ROM 各腳位的 timing 規格（setup/hold time）需要靠 <code>TDRC_DC.sdc</code>／<code>TDRC_APR.sdc</code>
+    設定正確的 input delay、output delay（甚至可以是負值）才能讓 gate-level simulation 沒有 violation，這是本次競賽實作能力檢定項目之一。」</p>
+    <div class="lbl">建議提問</div>
+    <p>
+      <code>set_input_delay</code>／<code>set_output_delay</code> 是相對什麼時脈基準點在計算的？為什麼這裡可能需要設「負值」？
+      如果 gate-level 模擬出現 setup violation，你會依序檢查哪三件事？
+    </p>
+    <div class="lbl">這題在測什麼</div>
+    <p>對 STA、SDC constraint 語意、以及真實 timing closure debug 流程的理解深度，不需要寫程式，純白板討論即可鑑別度很高。</p>
+    <div class="ref">原題出處：2.4.2 節「SRAM 記憶體規時序規格」註解段落</div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>來源 C：Hamming Code and Pooling（去年決賽，大學組）</h3>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">C1 · (12,8) Hamming 解碼與單一位元更正</span>
+      <span class="pill time">30–45 分鐘</span>
+      <span class="pill level-junior">Junior / Mid</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>給定 12-bit Hamming code 的 bit-position 對照表（<code>H1</code>~<code>H12</code>），計算 4-bit syndrome
+    （<code>C4 C3 C2 C1</code>，各為對應 bit 位置的 XOR），若 syndrome 非零，代表該數值指出的 bit 位置發生翻轉，
+    將該 bit 反轉即完成更正；最後從更正後的 code 中抽出 <code>D1</code>~<code>D8</code> 組回 8-bit 原始資料。</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>XOR reduction tree 的實作、one-hot 解碼（依 syndrome 值選出要 flip 哪一個 bit）、經典 ECC 硬體題的手感——這類題目在
+    真實面試題庫中也很常見。</p>
+    <div class="ref">原題出處：2.3.5 節「檢查 Hamming code 的正確性及更正錯誤碼」（含完整數字範例 0xF25/0xD25）</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">C2 · (8,12) Hamming 編碼（Check-Bit 產生）</span>
+      <span class="pill time">15–25 分鐘</span>
+      <span class="pill level-junior">Junior</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>反向操作：給 8-bit data，計算 4 個 check bits <code>C1</code>~<code>C4</code>（邏輯與 C1 的 syndrome 計算相同，
+    只是從已知資料位元出發），組成 12-bit Hamming code 輸出。</p>
+    <div class="lbl">建議搭配方式</div>
+    <p>通常與 C1 合併成一場 45–60 分鐘的「完整 ECC 模組」考題，並追問：encode 與 decode 的 XOR 邏輯能不能共用同一組硬體？</p>
+    <div class="ref">原題出處：2.3.5 節「由 DATA 產生 Hamming code」</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">C3 · 串流式 9×9 → 3×3 Average Pooling 資料通路</span>
+      <span class="pill time">45–60 分鐘</span>
+      <span class="pill level-mid">Mid / Senior</span>
+      <span class="pill type-coding">Coding</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>81 筆資料以序列方式一筆一筆送入（每筆先花 12 cycle 傳完 Hamming code），每筆資料附帶線性索引 <code>IDXp</code>
+    （1~81，對應 9×9 矩陣的固定位置）。電路要即時判斷每筆資料屬於 3×3 pooling 結果中的哪一格，用 9 個 accumulator
+    分別累加對應的 9 個輸入值，全部收完後每個 accumulator 除以 9（無條件捨去小數），依序輸出 9 筆結果並標好 <code>IDXq</code>。</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>「線性索引 → 2D pooling window」的映射邏輯（這是本題最容易寫錯的部分）、累加器與 streaming architecture 設計、
+    以及除法在硬體上的近似實作（可銜接下一題 C4 深入討論）。</p>
+    <div class="ref">原題出處：2.3.2 節（輸入協定）、2.3.4 節＋圖六／圖七（索引對應）、2.3.6 節（average pooling 定義）</div>
+  </div>
+
+  <div class="chunk-card">
+    <div class="chunk-head">
+      <span class="title">C4 · 除以 9 的 Timing Closure 討論</span>
+      <span class="pill time">15–25 分鐘</span>
+      <span class="pill level-senior">Senior</span>
+      <span class="pill type-discuss">Discussion</span>
+    </div>
+    <div class="lbl">情境</div>
+    <p>原題要求固定 6 ns 時脈下 STA slack 必須 ≥ 0 才能拿 A 級。整數除以 9（非 2 的冪）如果直接用組合邏輯除法器實作，
+    critical path 可能過長而無法收斂。</p>
+    <div class="lbl">建議提問</div>
+    <p>你會怎麼設計一個「除以 9」的電路來 fit 進 6 ns？（可以討論：用除以 8 的 shift 近似再加誤差修正、把除法器 pipeline 化、
+    或用乘以 1/9 的常數近似再取高位）不同做法對面積、延遲、精度分別有什麼取捨？</p>
+    <div class="lbl">這題在測什麼</div>
+    <p>timing-driven micro-architecture 決策能力，以及對「常數除法」這類硬體常見 trick 的掌握程度。</p>
+    <div class="ref">原題出處：3 節評分標準「STA 分析」段落（<code>report_timing –sign 5</code>，slack 需為正）</div>
+  </div>
+
+</section>
+
+</div>
+
+<footer>
+  資料整理日期：2026-07-21　·　來源：使用者提供之兩個 Google Drive 匯出 zip（研究所組 / 大學組 IC Design Contest 歷屆考題）<br>
+  參考解法儲存庫：<a href="https://github.com/pocper/IC_Contest" target="_blank">github.com/pocper/IC_Contest</a>
+</footer>
+
+</body>
+</html>
