@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IC Design Contest 題庫總覽與硬體面試題拆解</title>
+<title>IC Design Contest 題庫總覽與硬體高頻 Paradigm 拆解</title>
 <style>
   :root{
     --bg:#0f172a; --panel:#111827; --card:#1e293b; --card2:#182233;
@@ -97,11 +97,11 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>IC Design Contest 題庫總覽與硬體面試題拆解</h1>
+    <h1>IC Design Contest 題庫總覽與硬體高頻 Paradigm 拆解</h1>
     <p class="subtitle">
       資料來源：使用者提供的兩個雲端硬碟匯出壓縮檔（研究所組／大學組），內容為「全國大學校院積體電路設計競賽」
       （IC Design Contest，主辦單位為 TSRI 台灣半導體研究中心）歷屆初賽 / 決賽考題 PDF。本文件整理兩個資料夾的題型、難度、規模總覽，
-      並針對「去年」（2025 年）的考題，拆解成適合大廠硬體工程師面試（40 分鐘～1 小時）使用的獨立小題。
+      並針對「去年」（2025 年）的考題，拆解成適合大廠硬體工程師技術評測（40 分鐘～1 小時）使用的獨立高頻 Paradigm。
     </p>
     <nav class="toc">
       <a href="#source">① 資料來源與重要發現</a>
@@ -109,7 +109,7 @@
       <a href="#grad-table">研究所組題目列表</a>
       <a href="#undergrad-table">大學組題目列表</a>
       <a href="#lastyear">③ 去年（2025）考題總覽</a>
-      <a href="#interview">④ 面試題拆解</a>
+      <a href="#interview">④ 高頻 Paradigm 拆解</a>
     </nav>
   </div>
 </header>
@@ -255,7 +255,7 @@
   </div>
   <div class="callout">
     <b>整體結論：</b> 研究所組＝「規模更大、幾乎必考完整 backend／timing closure」；大學組＝「規模較小、以 RTL 演算法設計為主，
-    近兩年決賽的 backend 要求才又略微加重（如 2025 決賽 POOL 引入 STA slack≥0 要求）」。這也是下一節挑選面試題時的分工依據：
+    近兩年決賽的 backend 要求才又略微加重（如 2025 決賽 POOL 引入 STA slack≥0 要求）」。這也是下一節挑選高頻 Paradigm 時的分工依據：
     研究所組題目更適合拿來出「backend／CDC／timing」概念題，大學組題目更適合直接拿來出「演算法轉 RTL」的手寫 coding 題。
   </div>
 </section>
@@ -263,7 +263,7 @@
 <section id="lastyear" class="anchor-offset">
   <h2><span class="num">③</span> 去年（2025）考題總覽</h2>
   <p class="section-desc">2025 年（檔名「113 年」）共有 3 道不同的題目：初賽 Convex Hull 為研究所組與大學組共用（僅 I/O 介面微調），
-  決賽則兩組各自獨立出題。以下為完整解題後的重點摘要，供第④節拆解面試題時對照。</p>
+  決賽則兩組各自獨立出題。以下為完整解題後的重點摘要，供第④節拆解高頻 Paradigm 時對照。</p>
 
   <div class="problem-summary">
     <div class="src-tag"><span class="badge grad">研究所組</span><span class="badge undergrad">大學組</span> · 初賽</div>
@@ -306,18 +306,18 @@
       <div>電路類型</div><div>RTL + 合成 + STA timing closure（不需 APR）</div>
       <div>時脈</div><div>固定 6 ns (166.67 MHz)，不可調整</div>
       <div>評分</div><div>Score = 五組 pattern 總模擬 cycle 數 × 合成面積；A 級另要求 STA slack ≥ 0</div>
-      <div>結構特色</div><div>天然可拆成「Hamming 解碼／編碼」與「Pooling 累加」兩個獨立子模組，最適合直接改編成面試題</div>
+      <div>結構特色</div><div>天然可拆成「Hamming 解碼／編碼」與「Pooling 累加」兩個獨立子模組，最適合直接改編成高頻 Paradigm 題</div>
     </div>
   </div>
 </section>
 
 <section id="interview" class="anchor-offset">
-  <h2><span class="num">④</span> 面試題拆解：40 分鐘～1 小時版本</h2>
+  <h2><span class="num">④</span> 高頻 Paradigm 拆解：40 分鐘～1 小時版本</h2>
   <p class="section-desc">
-    原題目是 12 小時整日競賽（08:30–20:30），規格書長達 12–20 頁，直接拿來面試不可行。以下把上述 3 道去年考題各自拆成
+    原題目是 12 小時整日競賽（08:30–20:30），規格書長達 12–20 頁，直接拿來評測不可行。以下把上述 3 道去年考題各自拆成
     3–4 個獨立小題，每題聚焦一個核心能力、把規模縮小到可在 40 分鐘–1 小時內講解＋coding／討論完。
-    <b>建議用法：</b>新人面試可挑 1 題 Coding 型（如 A1、C1）；資深面試可加入 Discussion 型（如 B2、B4、C4）測試系統思考與 timing 敏感度；
-    同一場面試通常只需 1–2 個 chunk。
+    <b>建議用法：</b>新人評測可挑 1 題 Coding 型（如 A1、C1）；資深評測可加入 Discussion 型（如 B2、B4、C4）測試系統思考與 timing 敏感度；
+    同一場評測通常只需 1–2 個 chunk。
   </p>
 
   <div class="divider"></div>
@@ -347,7 +347,7 @@
       <span class="pill level-mid">Mid / Senior</span>
       <span class="pill type-mix">Coding + 白板</span>
     </div>
-    <div class="lbl">情境（面試版縮小規模）</div>
+    <div class="lbl">情境（Paradigm 版縮小規模）</div>
     <p>把原題的「最多 12 邊凸包」簡化成固定 4 個頂點的凸四邊形。給定新點座標，用 cross product 的正負號判斷每個既有頂點是
     「切點」「內凹點」還是「不受影響」；內凹點要被移除並由新點取代。</p>
     <div class="lbl">要求 candidate 做的事</div>
@@ -407,7 +407,7 @@
 
   <div class="chunk-card">
     <div class="chunk-head">
-      <span class="title">B2 · 雙時脈 CDC 同步設計（經典硬體面試題型）</span>
+      <span class="title">B2 · 雙時脈 CDC 同步設計（經典硬體高頻 Paradigm）</span>
       <span class="pill time">45–60 分鐘</span>
       <span class="pill level-senior">Senior</span>
       <span class="pill type-mix">白板 + Discussion（可延伸 Coding）</span>
@@ -433,7 +433,7 @@
       <span class="pill level-mid">Mid</span>
       <span class="pill type-coding">Coding</span>
     </div>
-    <div class="lbl">情境（原題 stride32 → 面試版縮小成 stride4）</div>
+    <div class="lbl">情境（原題 stride32 → Paradigm 版縮小成 stride4）</div>
     <p>給一個 16 元素的一維陣列，依 stride4 方式拆成 4 條子序列（每條 4 個元素，索引為 <code>i, i+4, i+8, i+12</code>），
     依序寫入到一顆記憶體的連續位址。要求 candidate 寫出位址生成的 RTL 或至少虛擬碼／公式。</p>
     <div class="lbl">延伸討論</div>
@@ -479,7 +479,7 @@
     將該 bit 反轉即完成更正；最後從更正後的 code 中抽出 <code>D1</code>~<code>D8</code> 組回 8-bit 原始資料。</p>
     <div class="lbl">這題在測什麼</div>
     <p>XOR reduction tree 的實作、one-hot 解碼（依 syndrome 值選出要 flip 哪一個 bit）、經典 ECC 硬體題的手感——這類題目在
-    真實面試題庫中也很常見。</p>
+    真實高頻 Paradigm 題庫中也很常見。</p>
     <div class="ref">原題出處：2.3.5 節「檢查 Hamming code 的正確性及更正錯誤碼」（含完整數字範例 0xF25/0xD25）</div>
   </div>
 
